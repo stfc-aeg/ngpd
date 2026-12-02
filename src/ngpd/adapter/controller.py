@@ -220,6 +220,7 @@ class NgpdController(BaseController):
                     raise NgpdError(f"Unknown Data Path: {path}")
         except Exception as err:
             # TODO: more explicit error handling
+            logging.error(f"Exception occured for data get: {err}")
             raise NgpdError(err)
 
     def set(self, path, data):

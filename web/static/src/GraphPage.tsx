@@ -98,9 +98,7 @@ const GraphPage = ({ endpoint }: GraphPageProps) => {
       link.href = url;
       link.setAttribute("download", filename);
       document.body.appendChild(link);
-
       link.click();
-
       // cleanup
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
@@ -150,7 +148,7 @@ const GraphPage = ({ endpoint }: GraphPageProps) => {
             <EndpointButton endpoint={endpoint} fullpath="acq/graph/save" disabled={downloadPending} variant="secondary"
               pre_method={create_file_name} post_method={({ value }: { value?: string }) => startTransition(async () => download_file(value!))}
               post_args={{ value: undefined }} >
-              {downloadPending ? "Downloading..." : <Download />}
+              {downloadPending ? "Preparing Downloading..." : <Download />}
             </EndpointButton>
           </OverlayTrigger>
         </ButtonGroup>
@@ -203,7 +201,7 @@ const GraphPage = ({ endpoint }: GraphPageProps) => {
           </Col>
         </Row>
       </Modal.Body>
-      <Modal.Footer/>
+      <Modal.Footer />
       <Modal.Body>
         <Row>
           <Col>
@@ -233,10 +231,9 @@ const GraphPage = ({ endpoint }: GraphPageProps) => {
               <FloatingLabel label="Playback File">
                 <EndpointSelect endpoint={endpoint} fullpath={"config/playback/file_name"} />
               </FloatingLabel>
-              <EndpointButton endpoint={endpoint} fullpath="config/playback/enabled" value={!endpoint.data?.config.playback.enabled}
-                variant={endpoint.data?.config.playback.enabled ? "primary" : "outline-primary"}>
-                {endpoint.data?.config.playback.enabled ? "Playback Enabled" : "Playback Disabled"}
-              </EndpointButton>
+              <InputGroup.Text>
+                <EndpointCheckbox endpoint={endpoint} fullpath="config/playback/enabled" type="switch" label="Enable Playback" />
+              </InputGroup.Text>
             </InputGroup>
           </Col>
         </Row>

@@ -50,6 +50,9 @@ const ConfigControls = ({ endpoint, chan, title, configPath, children }: Generic
             case "checkbox":
               data[element.name] = element.checked;
               break;
+            case "range":
+              // Due to DoubleSlider problems, don't add the slider value to the data. it should already be in the dict due to reading from the endpoint anyway
+              break;
             default:
               data[element.name] = element.value;
               break;
@@ -249,20 +252,20 @@ const ConfigPage = ({ endpoint }: ConfigPageProps) => {
                             <Row>
                               <Col>
                                 <Stack gap={2}>
-                                  <FloatingLabel label="Fixed">
-                                    <EndpointInput endpoint={endpoint} fullpath={`config/base_sub/channel_${chan}/fixed`} name="fixed" />
-                                  </FloatingLabel>
+                                  <InputGroup>
+                                    <FloatingLabel label="Fixed">
+                                      <EndpointInput endpoint={endpoint} fullpath={`config/base_sub/channel_${chan}/fixed`} name="fixed" />
+                                    </FloatingLabel>
+                                    <InputGroup.Text>
+                                      <EndpointCheckbox endpoint={endpoint} fullpath={`config/base_sub/channel_${chan}/use_fixed`} type="switch" label="Use Fixed" name="use_fixed" />
+                                    </InputGroup.Text>
+                                  </InputGroup>
                                   <FloatingLabel label="Error Limit">
                                     <EndpointInput endpoint={endpoint} fullpath={`config/base_sub/channel_${chan}/error_limit`} name="error_limit" />
                                   </FloatingLabel>
-                                </Stack>
-                              </Col>
-                              <Col xs={4}>
-                                <Stack gap={2}>
-                                  <FloatingLabel label="Div Cont">
+                                  <FloatingLabel label="Feedback Ratio">
                                     <EndpointSelect endpoint={endpoint} fullpath={`config/base_sub/channel_${chan}/div_cont`} name="div_cont" />
                                   </FloatingLabel>
-                                  <EndpointCheckbox endpoint={endpoint} fullpath={`config/base_sub/channel_${chan}/use_fixed`} type="switch" label="Use Fixed" name="use_fixed" />
                                 </Stack>
                               </Col>
                             </Row>

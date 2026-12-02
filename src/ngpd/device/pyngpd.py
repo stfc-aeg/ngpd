@@ -868,7 +868,7 @@ class PyNgpd:
         )
         if rc < 0:
             raise NgpdLibException(self.get_error_message())
-        tcrit = (data[0] << 8) | [data[1]]
+        tcrit = (data[0] << 8) | data[1]
         return int(tcrit / 128)
 
     def write_adc_tcrit(self, value: int, card=0) -> int:

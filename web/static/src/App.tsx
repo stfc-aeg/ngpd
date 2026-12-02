@@ -15,10 +15,10 @@ const App = () => {
 
   return (
     <OdinApp title="Neutron Gamma Pulse Discriminator"
-    navLinks={["Configure", "Monitor", "Run and Display"]}>
+    navLinks={["Configure", "Run and Display", "Monitor" ]}>
       <ConfigPage endpoint={endpoint} />
-      <MonitorPage endpoint={endpoint} />
       <GraphPage endpoint={endpoint}/>
+      <MonitorPage endpoint={endpoint} />
     </OdinApp>
   )
 }

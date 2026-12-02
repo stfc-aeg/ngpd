@@ -31,7 +31,7 @@ class NgpdAcquisition:
 
     def __init__(self):
         """Init the class."""
-        self.num_cyles = 1
+        self.num_cycles = 1
         self.frame_length: float = 1.0
         self.setup_scope = False
         self.run_scope = False
@@ -47,7 +47,7 @@ class NgpdAcquisition:
 
         self.tree = {
             "num_cycles": (
-                lambda: self.num_cyles,
+                lambda: self.num_cycles,
                 lambda v: setattr(self, "num_cycles", v),
                 {"description": "Number of Cycles for the Acquisition.", "min": 1},
             ),
@@ -116,7 +116,7 @@ class NgpdAcquisition:
     @property
     def total(self):
         """Total requested Acquisition time or frames."""
-        self._total = self.num_cyles * self.frame_length
+        self._total = self.num_cycles * self.frame_length
         return self._total
 
     @UsesNgpdLibrary
@@ -125,7 +125,7 @@ class NgpdAcquisition:
         logging.debug("Starting Acquisition")
         self.ngpd.clear_hist()
         self.ngpd.start(
-            self.frame_length, self.num_cyles, self.setup_scope, self.run_scope
+            self.frame_length, self.num_cycles, self.setup_scope, self.run_scope
         )
         self.monitorCallback.start()
 
@@ -147,7 +147,7 @@ class NgpdAcquisition:
     def acqMonitoring(self):
         """Monitor the active acquisition."""
         col_time = self.frame_length
-        cycles = self.num_cyles
+        cycles = self.num_cycles
 
         status = self.ngpd.poll_itfg()
 
